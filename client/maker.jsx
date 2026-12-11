@@ -6,101 +6,115 @@ const AddGameForm = require('./components/AddGameForm.jsx').default;
 const GameLibrary = require('./components/GameLibrary.jsx').default;
 const GameFilter = require('./components/GameFilter.jsx').default;
 const GameStats = require('./components/GameStats.jsx').default;
+const ChangePasswordForm = require('./components/ChangePasswordForm.jsx').default;
 
 const App = () => {
-    const [games, setGames] = useState([]);
-    const [filter, setFilter] = useState('All');
-    const [error, setError] = useState('');
-    const [message, setMessage] = useState('');
-    const [loading, setLoading] = useState(true);
+  const [games, setGames] = useState([]);
+  const [filter, setFilter] = useState('All');
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [showSettings, setShowSettings] = useState(false);
 
-    // Retrieve the logged-in user's games from MongoDB.
-    const loadGames = async () => {
-        try {
-            const response = await fetch('/getGames');
+  // Retrieve the logged-in user's games from MongoDB.
+  const loadGames = async () => {
+    try {
+      const response = await fetch('/getGames');
 
-            if (!response.ok) {
-                throw new Error('Could not load your games.');
-            }
+      if (!response.ok) {
+        throw new Error('Could not load your games.');
+      }
 
-            const data = await response.json();
-            setGames(data.games);
-            setError('');
-        } catch (err) {
-            setError(err.message);
-        } finally {
-            setLoading(false);
-        }
-    };
+      const data = await response.json();
+      setGames(data.games);
+      setError('');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    useEffect(() => {
-        loadGames();
-    }, []);
+  useEffect(() => {
+    loadGames();
+  }, []);
 
-    // Send a new game to the server.
-    const addGame = async (gameData) => {
-        setError('');
-        setMessage('');
+  // Send a new game to the server.
+  const addGame = async (gameData) => {
+    setError('');
+    setMessage('');
 
-        try {
-            const response = await fetch('/addGame', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(gameData),
-            });
+    try {
+      const response = await fetch('/addGame', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(gameData),
+      });
 
-            const data = await response.json();
+      const data = await response.json();
 
-            if (!response.ok) {
-                throw new Error(data.error || 'Could not add game.');
-            }
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not add game.');
+      }
 
-            setMessage('Game added successfully!');
-            await loadGames();
+      setMessage('Game added successfully!');
+      await loadGames();
 
-            return true;
-        } catch (err) {
-            setError(err.message);
-            return false;
-        }
-    };
+      return true;
+    } catch (err) {
+      setError(err.message);
+      return false;
+    }
+  };
 
-    const filteredGames = filter === 'All'
-        ? games
-        : games.filter((game) => game.status === filter);
+  const filteredGames = filter === 'All'
+    ? games
+    : games.filter((game) => game.status === filter);
 
-    return (
-        <main className="gamevault-app">
-            <h1>GameVault</h1>
-            <p>Track your games, organize your collection, and monitor your progress.</p>
+  return (
+    <main className="gamevault-app">
+      <h1>GameVault</h1>
 
-            {error && <p className="error-message">{error}</p>}
-            {message && <p className="success-message">{message}</p>}
+      <p>Track your games, organize your collection, and monitor your progress.</p>
 
-            <AddGameForm onAddGame={addGame} />
+      <button
+        type="button"
+        className="settings-toggle"
+        aria-expanded={showSettings}
+        onClick={() => setShowSettings(!showSettings)}
+      >
+        {showSettings ? 'Close Settings' : 'Account Settings'}
+      </button>
 
-            <GameStats games={games} />
+      {showSettings && <ChangePasswordForm />}
 
-            <section className="library-section">
-                <h2>My Game Library</h2>
+      {error && <p className="error-message">{error}</p>}
+      {message && <p className="success-message">{message}</p>}
 
-                <GameFilter filter={filter} setFilter={setFilter} />
+      <AddGameForm onAddGame={addGame} />
 
-                {loading ? (
-                    <p>Loading your games...</p>
-                ) : (
-                    <GameLibrary games={filteredGames} />
-                )}
-            </section>
-        </main>
-    );
+      <GameStats games={games} />
+
+      <section className="library-section">
+        <h2>My Game Library</h2>
+
+        <GameFilter filter={filter} setFilter={setFilter} />
+
+        {loading ? (
+          <p>Loading your games...</p>
+        ) : (
+          <GameLibrary games={filteredGames} />
+        )}
+      </section>
+    </main>
+  );
 };
 
 const init = () => {
-    const root = createRoot(document.getElementById('app'));
-    root.render(<App />);
+  const root = createRoot(document.getElementById('app'));
+  root.render(<App />);
 };
 
 window.onload = init;

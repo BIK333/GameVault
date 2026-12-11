@@ -1,5 +1,5 @@
 const models = require('../models');
-
+const bcrypt = require('bcrypt');
 const Account = models.Account;
 
 const loginPage = (req, res) => res.render('login');
@@ -90,9 +90,93 @@ const login = (req, res) => {
   });
 };
 
+// Change the logged-in user's password.
+const changePassword = async (req, res) => {
+  const { currentPassword, newPassword, confirmPassword } = req.body;
+
+  if (!req.session || !req.session.account) {
+    return res.status(401).json({
+      error: 'You must be logged in.',
+    });
+  }
+
+  if (
+    typeof currentPassword !== 'string'
+    || typeof newPassword !== 'string'
+    || typeof confirmPassword !== 'string'
+    || !currentPassword
+    || !newPassword
+    || !confirmPassword
+  ) {
+    return res.status(400).json({
+      error: 'All fields are required.',
+    });
+  }
+
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({
+      error: 'New passwords do not match.',
+    });
+  }
+
+  if (newPassword.length < 8) {
+    return res.status(400).json({
+      error: 'New password must be at least 8 characters.',
+    });
+  }
+
+  if (Buffer.byteLength(newPassword, 'utf8') > 72) {
+    return res.status(400).json({
+      error: 'New password is too long.',
+    });
+  }
+
+  if (currentPassword === newPassword) {
+    return res.status(400).json({
+      error: 'New password must be different from your current password.',
+    });
+  }
+
+  try {
+    const account = await Account.findById(req.session.account._id);
+
+    if (!account) {
+      return res.status(404).json({
+        error: 'Account not found.',
+      });
+    }
+
+    const validPassword = await bcrypt.compare(
+      currentPassword,
+      account.password,
+    );
+
+    if (!validPassword) {
+      return res.status(401).json({
+        error: 'Current password is incorrect.',
+      });
+    }
+
+    account.password = await Account.generateHash(newPassword);
+
+    await account.save();
+
+    return res.status(200).json({
+      message: 'Password changed successfully!',
+    });
+  } catch (err) {
+    console.error('Error changing password:', err);
+
+    return res.status(500).json({
+      error: 'Unable to change password.',
+    });
+  }
+};
+
 module.exports = {
   loginPage,
   logout,
   signup,
   login,
+  changePassword,
 };

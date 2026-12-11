@@ -194,3 +194,77 @@ input[type="submit"]:hover {
     color: #fca5a5;
     font-weight: bold;
 }
+
+/* Account settings */
+
+.settings-toggle {
+    background-color: #32b5e5;
+    color: #102030;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 24px;
+    width: auto;
+}
+  
+.settings-toggle:hover {
+    background-color: #65c9ee;
+}
+  
+.account-settings {
+    background-color: #19263b;
+    border: 1px solid #34445c;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+  
+.account-settings h2 {
+    margin-top: 0;
+}
+  
+.account-settings form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+}
+  
+.account-settings label {
+    font-weight: 500;
+}
+  
+.account-settings input {
+    padding: 12px;
+    border: 1px solid #a1aab8;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    color: #111827;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+  
+.account-settings button {
+    background-color: #32b5e5;
+    color: #102030;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+}
+  
+.account-settings button:hover {
+    background-color: #65c9ee;
+}
+  
+.account-settings button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

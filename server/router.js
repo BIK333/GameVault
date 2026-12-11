@@ -11,6 +11,9 @@ const router = (app) => {
   // Logout route.
   app.get('/logout', middleware.requiresLogin, controllers.Account.logout);
 
+  // Account settings.
+  app.post('/changePassword', middleware.requiresLogin, controllers.Account.changePassword);
+
   // GameVault library page.
   app.get('/maker', middleware.requiresLogin, controllers.Game.libraryPage);
 
