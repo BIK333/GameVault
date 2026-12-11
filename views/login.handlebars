@@ -1,23 +1,29 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>DomoMaker</title>
-  <link rel="shortcut icon" href="/assets/img/favicon.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>GameVault - Login</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"/>
   <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
 </head>
-<body> 
-  <nav><a href="/login" class="site-logo">GameVault</a>
-    <div class="navlink"><a id="loginButton" href="/login">Login</a></div>
-    <div class="navlink"><a id="signupButton" href="/signup">Sign up</a></div>
+<body>
+  <nav>
+    <a href="/login" class="site-logo">GameVault</a>
+    <div class="navlink">
+      <a id="loginButton" href="/login">Login</a>
+    </div>
+    <div class="navlink">
+      <a id="signupButton" href="/signup">Sign up</a>
+    </div>
   </nav>
-  
-  <section id="content">
 
-  </section>
+  <section id="content"></section>
 
-  <div id="domoMessage" class="hidden">
+  <div id="appMessage" class="hidden">
     <p id="errorMessage" class="error-message"></p>
   </div>
+
   <script src="/assets/loginBundle.js"></script>
 </body>
 </html>

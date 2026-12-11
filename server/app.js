@@ -13,7 +13,7 @@ const { RedisStore } = require('connect-redis');
 const router = require('./router.js');
 
 //MongoDB connection
-const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/DomoMaker';
+const dbURI = process.env.MONGODB_URI || 'mongodb://127.0.0.1/gamevault';
 
 mongoose.connect(dbURI)
 .then(() => {
@@ -62,9 +62,9 @@ redisClient.connect().then(() => {
     name: 'sessionid',
     store: new RedisStore({
       client: redisClient,
-      prefix: 'domomaker:',
+      prefix: 'gamevault:',
     }),
-    secret: process.env.SESSION_SECRET || 'domomaker-local-development-secret',
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {

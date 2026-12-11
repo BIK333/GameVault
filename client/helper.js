@@ -1,10 +1,10 @@
 const handleError = (message) => {
     document.getElementById('errorMessage').textContent = message;
-    document.getElementById('domoMessage').classList.remove('hidden');
+    document.getElementById('appMessage').classList.remove('hidden');
 };
   
 const hideError = () => {
-    document.getElementById('domoMessage').classList.add('hidden');
+    document.getElementById('appMessage').classList.add('hidden');
 };
   
 const sendPost = async (url, data, handler) => {

@@ -176,17 +176,17 @@ input[type="submit"]:hover {
 
 /* GameVault login error display */
 
-#domoMessage {
+#appMessage {
     max-width: 430px;
     margin: 15px auto;
     text-align: center;
 }
   
-#domoMessage.hidden {
+#appMessage.hidden {
     display: none;
 }
   
-#domoMessage:not(.hidden) {
+#appMessage:not(.hidden) {
     display: block;
 }
   

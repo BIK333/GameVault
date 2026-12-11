@@ -1,28 +1,24 @@
 const middleware = require('./middleware');
 const controllers = require('./controllers');
 
+// Register application routes.
 const router = (app) => {
-  // Login routes - only available when logged out
+  // Account authentication routes.
   app.get('/login', middleware.requiresLogout, controllers.Account.loginPage);
   app.post('/login', middleware.requiresLogout, controllers.Account.login);
-
-  // Signup routes - only available when logged out
   app.post('/signup', middleware.requiresLogout, controllers.Account.signup);
 
-  // Logout route - only available when logged in
+  // Logout route.
   app.get('/logout', middleware.requiresLogin, controllers.Account.logout);
 
-  // Existing maker routes - temporary until GameVault replaces them
-  app.get('/maker', middleware.requiresLogin, controllers.Domo.makerPage);
-  app.post('/maker', middleware.requiresLogin, controllers.Domo.makeDomo);
-  app.get('/getDomos', middleware.requiresLogin, controllers.Domo.getDomos);
-  app.post('/deleteDomo', middleware.requiresLogin, controllers.Domo.deleteDomo);
+  // GameVault library page.
+  app.get('/maker', middleware.requiresLogin, controllers.Game.libraryPage);
 
-  // GameVault routes - only available when logged in
+  // Game management routes.
   app.get('/getGames', middleware.requiresLogin, controllers.Game.getGames);
   app.post('/addGame', middleware.requiresLogin, controllers.Game.addGame);
 
-  // Home page - only available when logged out
+  // Home page.
   app.get('/', middleware.requiresLogout, controllers.Account.loginPage);
 };
 
