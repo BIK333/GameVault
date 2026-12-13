@@ -177,7 +177,7 @@ const updateGame = async (req, res) => {
         rating: numericRating,
       },
       {
-        new: true,
+        returnDocument: 'after',
         runValidators: true,
       },
     );

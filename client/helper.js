@@ -34,7 +34,7 @@ const sendPost = async (url, data, handler) => {
         if (handler) {
             handler(result);
         }
-    } catch (err) {
+    } catch {
         handleError('Something went wrong!');
     }
 };

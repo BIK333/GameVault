@@ -2,6 +2,12 @@ const js = require("@eslint/js");
 const globals = require("globals");
 
 module.exports = [
+  {
+    ignores: [
+      "hosted/*Bundle.js",
+      "hosted/bundle.js",
+    ],
+  },
   js.configs.recommended,
   {
     languageOptions: {
@@ -9,6 +15,15 @@ module.exports = [
     },
     rules: {
       "no-console": "warn",
+    },
+  },
+  {
+    files: ["client/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+        ...globals.browser,
+      },
     },
   },
 ];
