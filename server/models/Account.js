@@ -1,26 +1,11 @@
-/* This file defines our schema and model interface for the account data.
-
-   We first import bcrypt and mongoose into the file. bcrypt is an industry
-   standard tool for encrypting passwords. Mongoose is our tool for
-   interacting with our mongo database.
-*/
 const bcrypt = require('bcrypt');
 const mongoose = require('mongoose');
 
-/* When generating a password hash, bcrypt (and most other password hash
-   functions) use a "salt". The salt is simply extra data that gets hashed
-   along with the password. The addition of the salt makes it more difficult
-   for people to decrypt the passwords stored in our database. saltRounds
-   essentially defines the number of times we will hash the password and salt.
-*/
 const saltRounds = 10;
 
 let AccountModel = {};
 
-/* Our schema defines the data we will store. A username (string of alphanumeric
-   characters), a password (actually the hashed version of the password created
-   by bcrypt), and the created date.
-*/
+// Account database schema
 const AccountSchema = new mongoose.Schema({
   username: {
     type: String,
@@ -43,26 +28,31 @@ const AccountSchema = new mongoose.Schema({
   },
 });
 
+// Return account information without the password
 AccountSchema.statics.toAPI = (doc) => ({
   username: doc.username,
   _id: doc._id,
   premium: doc.premium === true,
 });
 
-// Helper function to hash a password
+// Hash the user's password
 AccountSchema.statics.generateHash = (password) => bcrypt.hash(password, saltRounds);
 
+// Check the user's login credentials
 AccountSchema.statics.authenticate = async (username, password, callback) => {
   try {
-    const doc = await AccountModel.findOne({username}).exec();
-    if(!doc) {
+    const doc = await AccountModel.findOne({ username }).exec();
+
+    if (!doc) {
       return callback();
     }
 
     const match = await bcrypt.compare(password, doc.password);
+
     if (match) {
       return callback(null, doc);
     }
+
     return callback();
   } catch (err) {
     return callback(err);

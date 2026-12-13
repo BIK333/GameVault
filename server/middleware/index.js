@@ -13,7 +13,7 @@ const requiresLogout = (req, res, next) => {
   
     return next();
 };
-  
+
 const requiresSecure = (req, res, next) => {
     if (process.env.NODE_ENV !== 'production') {
       return next();
@@ -31,4 +31,3 @@ module.exports = {
     requiresLogout,
     requiresSecure,
 };
-  
