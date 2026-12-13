@@ -1,19 +1,29 @@
-import React from 'react';
-import GameCard from './GameCard.jsx';
+const React = require('react');
 
-// Displays the user's collection of games.
-const GameLibrary = ({ games }) => {
-    if (games.length === 0) {
-        return <p>You haven't added any games yet.</p>;
-    }
+const GameCard = require('./GameCard.jsx').default;
 
+// Display all games matching the current library filter.
+const GameLibrary = ({ games, onUpdateGame, onDeleteGame }) => {
+  if (games.length === 0) {
     return (
-        <div className="game-library">
-        {games.map((game) => (
-            <GameCard key={game._id} game={game} />
-        ))}
-        </div>
+      <p className="empty-library">
+        No games found. Add a game to your collection!
+      </p>
     );
+  }
+
+  return (
+    <div className="game-library">
+      {games.map((game) => (
+        <GameCard
+          key={game._id}
+          game={game}
+          onUpdateGame={onUpdateGame}
+          onDeleteGame={onDeleteGame}
+        />
+      ))}
+    </div>
+  );
 };
 
 export default GameLibrary;

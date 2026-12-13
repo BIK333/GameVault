@@ -362,3 +362,93 @@ input[type="submit"]:hover {
 .locked-premium {
   border-style: dashed;
 }
+
+/* Game management actions */
+
+.game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+  
+.game-actions button {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+  
+.game-actions .edit-button {
+    background-color: #32b5e5;
+    color: #102030;
+}
+  
+.game-actions .edit-button:hover {
+    background-color: #65c9ee;
+}
+  
+.game-actions .delete-button {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+  
+.game-actions .delete-button:hover {
+    background-color: #dc2626;
+}
+  
+.game-actions .cancel-button {
+    background-color: #475569;
+    color: #ffffff;
+}
+  
+.game-actions .cancel-button:hover {
+    background-color: #64748b;
+}
+  
+.game-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+  
+  /* Game editing form */
+  
+.edit-game-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+  
+.edit-game-form h3 {
+    margin-top: 0;
+}
+  
+.edit-game-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+  
+.edit-game-form input,
+.edit-game-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #a1aab8;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    color: #111827;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+  
+.edit-game-form button[type="submit"] {
+    background-color: #32b5e5;
+    color: #102030;
+}
+  
+.edit-game-form button[type="submit"]:hover {
+    background-color: #65c9ee;
+}

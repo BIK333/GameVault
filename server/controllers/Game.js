@@ -130,9 +130,122 @@ const getPremiumStats = async (req, res) => {
   }
 };
 
+// Update a game belonging to the logged-in user.
+const updateGame = async (req, res) => {
+  const { id, title, platform, status, rating } = req.body;
+
+  if (
+    typeof id !== 'string'
+    || !/^[a-fA-F0-9]{24}$/.test(id)
+    || typeof title !== 'string'
+    || !title.trim()
+    || typeof platform !== 'string'
+    || !platform.trim()
+    || typeof status !== 'string'
+    || !status.trim()
+  ) {
+    return res.status(400).json({
+      error: 'Invalid or missing game information.',
+    });
+  }
+
+  const numericRating = Number(rating);
+
+  if (
+    rating === undefined
+    || rating === null
+    || rating === ''
+    || !Number.isFinite(numericRating)
+    || numericRating < 0
+    || numericRating > 10
+  ) {
+    return res.status(400).json({
+      error: 'Rating must be between 0 and 10.',
+    });
+  }
+
+  try {
+    const updatedGame = await Game.findOneAndUpdate(
+      {
+        _id: id,
+        owner: req.session.account._id,
+      },
+      {
+        title: title.trim(),
+        platform: platform.trim(),
+        status,
+        rating: numericRating,
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+
+    if (!updatedGame) {
+      return res.status(404).json({
+        error: 'Game not found.',
+      });
+    }
+
+    return res.status(200).json({
+      message: 'Game updated successfully!',
+      game: updatedGame,
+    });
+  } catch (err) {
+    if (err.name === 'ValidationError') {
+      return res.status(400).json({
+        error: 'Invalid game information.',
+      });
+    }
+
+    console.error('Error updating game:', err);
+
+    return res.status(500).json({
+      error: 'Unable to update game.',
+    });
+  }
+};
+
+// Delete a game belonging to the logged-in user.
+const deleteGame = async (req, res) => {
+  const { id } = req.body;
+
+  if (typeof id !== 'string' || !/^[a-fA-F0-9]{24}$/.test(id)) {
+    return res.status(400).json({
+      error: 'A valid game ID is required.',
+    });
+  }
+
+  try {
+    const deletedGame = await Game.findOneAndDelete({
+      _id: id,
+      owner: req.session.account._id,
+    });
+
+    if (!deletedGame) {
+      return res.status(404).json({
+        error: 'Game not found.',
+      });
+    }
+
+    return res.status(200).json({
+      message: 'Game deleted successfully!',
+    });
+  } catch (err) {
+    console.error('Error deleting game:', err);
+
+    return res.status(500).json({
+      error: 'Unable to delete game.',
+    });
+  }
+};
+
 module.exports = {
   libraryPage,
   addGame,
   getGames,
   getPremiumStats,
+  updateGame,
+  deleteGame,
 };

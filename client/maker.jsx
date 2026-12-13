@@ -67,8 +67,8 @@ const App = () => {
     loadAccount();
   }, []);
 
-  // Send a new game to the server.
-  const addGame = async (gameData) => {
+// Send a new game to the server.
+const addGame = async (gameData) => {
     setError('');
     setMessage('');
 
@@ -95,7 +95,67 @@ const App = () => {
       setError(err.message);
       return false;
     }
-  };
+};
+
+  // Update an existing game in the library.
+const updateGame = async (gameData) => {
+    setError('');
+    setMessage('');
+  
+    try {
+      const response = await fetch('/updateGame', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(gameData),
+      });
+  
+      const data = await response.json();
+  
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not update game.');
+      }
+  
+      setMessage(data.message);
+      await loadGames();
+  
+      return true;
+    } catch (err) {
+      setError(err.message);
+      return false;
+    }
+};
+
+// Remove a game from the library.
+const deleteGame = async (id) => {
+    setError('');
+    setMessage('');
+  
+    try {
+      const response = await fetch('/deleteGame', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id }),
+      });
+  
+      const data = await response.json();
+  
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not delete game.');
+      }
+  
+      setMessage(data.message);
+      await loadGames();
+  
+      return true;
+    } catch (err) {
+      setError(err.message);
+      return false;
+    }
+};
 
   const filteredGames = filter === 'All'
     ? games
@@ -159,7 +219,11 @@ const App = () => {
         {loading ? (
           <p>Loading your games...</p>
         ) : (
-          <GameLibrary games={filteredGames} />
+            <GameLibrary
+            games={filteredGames}
+            onUpdateGame={updateGame}
+            onDeleteGame={deleteGame}
+            />
         )}
       </section>
     </main>

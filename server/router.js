@@ -20,9 +20,11 @@ const router = (app) => {
   app.get('/maker', middleware.requiresLogin, controllers.Game.libraryPage);
 
   // Game management routes.
-  app.get('/getPremiumStats', middleware.requiresLogin, controllers.Game.getPremiumStats);
   app.get('/getGames', middleware.requiresLogin, controllers.Game.getGames);
   app.post('/addGame', middleware.requiresLogin, controllers.Game.addGame);
+  app.get('/getPremiumStats', middleware.requiresLogin, controllers.Game.getPremiumStats);
+  app.post('/updateGame', middleware.requiresLogin, controllers.Game.updateGame);
+  app.post('/deleteGame', middleware.requiresLogin, controllers.Game.deleteGame);
 
   // Home page.
   app.get('/', middleware.requiresLogout, controllers.Account.loginPage);
