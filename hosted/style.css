@@ -452,3 +452,64 @@ input[type="submit"]:hover {
 .edit-game-form button[type="submit"]:hover {
     background-color: #65c9ee;
 }
+
+/* Custom 404 error page */
+
+.not-found-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #111827;
+}
+  
+.not-found-card {
+    width: 100%;
+    max-width: 600px;
+    background-color: #19263b;
+    border: 1px solid #34445c;
+    border-radius: 12px;
+    padding: 48px 24px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #f8fafc;
+}
+  
+.not-found-card .not-found-brand {
+    color: #32b5e5;
+    font-size: 26px;
+}
+  
+.not-found-card h1 {
+    font-size: clamp(72px, 15vw, 110px);
+    color: #32b5e5;
+    margin: 20px 0;
+}
+  
+.not-found-card h2 {
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+  
+.not-found-card p {
+    color: #b4bfd0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+  
+.home-button {
+    display: inline-block;
+    background-color: #32b5e5;
+    color: #102030;
+    padding: 14px 24px;
+    margin-top: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+  
+.home-button:hover {
+    background-color: #65c9ee;
+}

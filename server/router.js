@@ -28,6 +28,11 @@ const router = (app) => {
 
   // Home page.
   app.get('/', middleware.requiresLogout, controllers.Account.loginPage);
+  
+  // Display a custom page for unknown routes.
+  app.use((req, res) => {
+  res.status(404).render('404');
+  });
 };
 
 module.exports = router;
