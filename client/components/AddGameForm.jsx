@@ -42,6 +42,8 @@ const AddGameForm = ({ onAddGame }) => {
             <input
                 id="gamePlatform"
                 type="text"
+                list="platformSuggestions"
+                autoComplete="off"
                 value={platform}
                 onChange={(event) => setPlatform(event.target.value)}
                 required

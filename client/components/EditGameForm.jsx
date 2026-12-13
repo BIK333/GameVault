@@ -48,10 +48,11 @@ const EditGameForm = ({ game, onUpdateGame, onCancel }) => {
       <label>
         Platform
         <input
-          type="text"
-          value={platform}
-          onChange={(e) => setPlatform(e.target.value)}
-          required
+            type="text"
+            list="platformSuggestions"
+            value={platform}
+            onChange={(e) => setPlatform(e.target.value)}
+            required
         />
       </label>
 

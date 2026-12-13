@@ -9,6 +9,7 @@ const GameStats = require('./components/GameStats.jsx').default;
 const ChangePasswordForm = require('./components/ChangePasswordForm.jsx').default;
 const PremiumMembership = require('./components/PremiumMembership.jsx').default;
 const PremiumStats = require('./components/PremiumStats.jsx').default;
+const PlatformSuggestions = require('./components/PlatformSuggestions.jsx').default;
 
 // Main GameVault application.
 const App = () => {
@@ -202,7 +203,9 @@ const deleteGame = async (id) => {
 
       {error && <p className="error-message">{error}</p>}
       {message && <p className="success-message">{message}</p>}
-
+      
+      <PlatformSuggestions />
+      
       <AddGameForm onAddGame={addGame} />
 
       <GameStats games={games} />
