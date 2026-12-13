@@ -7,7 +7,10 @@ const GameLibrary = require('./components/GameLibrary.jsx').default;
 const GameFilter = require('./components/GameFilter.jsx').default;
 const GameStats = require('./components/GameStats.jsx').default;
 const ChangePasswordForm = require('./components/ChangePasswordForm.jsx').default;
+const PremiumMembership = require('./components/PremiumMembership.jsx').default;
+const PremiumStats = require('./components/PremiumStats.jsx').default;
 
+// Main GameVault application.
 const App = () => {
   const [games, setGames] = useState([]);
   const [filter, setFilter] = useState('All');
@@ -15,8 +18,12 @@ const App = () => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
+  const [premium, setPremium] = useState(false);
+  const [username, setUsername] = useState('');
+  const [accountLoaded, setAccountLoaded] = useState(false);
+  const [accountError, setAccountError] = useState('');
 
-  // Retrieve the logged-in user's games from MongoDB.
+  // Retrieve the logged-in user's games.
   const loadGames = async () => {
     try {
       const response = await fetch('/getGames');
@@ -35,8 +42,29 @@ const App = () => {
     }
   };
 
+  // Retrieve account information and membership status.
+  const loadAccount = async () => {
+    try {
+      const response = await fetch('/getAccount');
+
+      if (!response.ok) {
+        throw new Error('Could not load account information.');
+      }
+
+      const data = await response.json();
+
+      setUsername(data.username);
+      setPremium(data.premium);
+      setAccountLoaded(true);
+      setAccountError('');
+    } catch (err) {
+      setAccountError(err.message);
+    }
+  };
+
   useEffect(() => {
     loadGames();
+    loadAccount();
   }, []);
 
   // Send a new game to the server.
@@ -75,9 +103,20 @@ const App = () => {
 
   return (
     <main className="gamevault-app">
-      <h1>GameVault</h1>
+      <h1>
+        GameVault
+        {premium && <span className="premium-label">PREMIUM</span>}
+      </h1>
 
-      <p>Track your games, organize your collection, and monitor your progress.</p>
+      {username && <h3>Welcome, {username}!</h3>}
+
+      <p>
+        Track your games, organize your collection, and monitor your progress.
+      </p>
+
+      {accountError && (
+        <p className="error-message">{accountError}</p>
+      )}
 
       <button
         type="button"
@@ -88,7 +127,18 @@ const App = () => {
         {showSettings ? 'Close Settings' : 'Account Settings'}
       </button>
 
-      {showSettings && <ChangePasswordForm />}
+      {showSettings && (
+        <>
+          <ChangePasswordForm />
+
+          {accountLoaded && (
+            <PremiumMembership
+              premium={premium}
+              onMembershipChange={setPremium}
+            />
+          )}
+        </>
+      )}
 
       {error && <p className="error-message">{error}</p>}
       {message && <p className="success-message">{message}</p>}
@@ -96,6 +146,10 @@ const App = () => {
       <AddGameForm onAddGame={addGame} />
 
       <GameStats games={games} />
+
+      {accountLoaded && (
+        <PremiumStats premium={premium} games={games} />
+      )}
 
       <section className="library-section">
         <h2>My Game Library</h2>
@@ -112,6 +166,7 @@ const App = () => {
   );
 };
 
+// Initialize the React application.
 const init = () => {
   const root = createRoot(document.getElementById('app'));
   root.render(<App />);

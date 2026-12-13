@@ -80,8 +80,59 @@ const getGames = async (req, res) => {
   }
 };
 
+// Retrieve advanced statistics for premium members.
+const getPremiumStats = async (req, res) => {
+  try {
+    const account = await models.Account.findById(
+      req.session.account._id,
+    );
+
+    if (!account || !account.premium) {
+      return res.status(403).json({
+        error: 'Premium membership is required.',
+      });
+    }
+
+    const games = await Game.find({
+      owner: req.session.account._id,
+    });
+
+    const ratedGames = games.filter((game) => game.rating > 0);
+
+    const averageRating = ratedGames.length > 0
+      ? ratedGames.reduce((sum, game) => sum + game.rating, 0)
+        / ratedGames.length
+      : 0;
+
+    const highestRated = ratedGames.length > 0
+      ? ratedGames.reduce((best, game) => (
+        game.rating > best.rating ? game : best
+      ))
+      : null;
+
+    const platforms = new Set(
+      games.map((game) => game.platform.trim().toLowerCase()),
+    );
+
+    return res.status(200).json({
+      averageRating: Number(averageRating.toFixed(1)),
+      highestRated: highestRated ? highestRated.title : 'None',
+      highestRating: highestRated ? highestRated.rating : 0,
+      platformCount: platforms.size,
+      ratedGameCount: ratedGames.length,
+    });
+  } catch (err) {
+    console.error('Error retrieving premium statistics:', err);
+
+    return res.status(500).json({
+      error: 'Unable to retrieve premium statistics.',
+    });
+  }
+};
+
 module.exports = {
   libraryPage,
   addGame,
   getGames,
+  getPremiumStats,
 };

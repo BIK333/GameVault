@@ -268,3 +268,97 @@ input[type="submit"]:hover {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* Premium membership */
+
+.premium-membership,
+.premium-stats {
+  background-color: #19263b;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.premium-membership h2,
+.premium-stats h2 {
+  color: #f5d76e;
+  margin-top: 0;
+}
+
+.membership-status {
+  font-weight: bold;
+  color: #f5d76e;
+}
+
+.premium-membership li {
+  margin-bottom: 8px;
+}
+
+.premium-disclaimer {
+  font-size: 14px;
+  color: #b4bfd0;
+}
+
+.premium-button {
+  background-color: #f5d76e;
+  color: #19263b;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  width: auto;
+}
+
+.premium-button:hover {
+  background-color: #ffe99a;
+}
+
+.premium-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.premium-label {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 12px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background-color: #f5d76e;
+  color: #19263b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.premium-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.premium-stat {
+  background-color: #111827;
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+}
+
+.premium-stat h3 {
+  font-size: 16px;
+  color: #b4bfd0;
+  margin-top: 0;
+}
+
+.premium-stat p {
+  font-size: 22px;
+  font-weight: bold;
+  color: #f5d76e;
+  overflow-wrap: anywhere;
+}
+
+.locked-premium {
+  border-style: dashed;
+}

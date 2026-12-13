@@ -37,24 +37,21 @@ const AccountSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
+  premium: {
+    type: Boolean,
+    default: false,
+  },
 });
 
-// Converts a doc to something we can store in redis later on.
 AccountSchema.statics.toAPI = (doc) => ({
   username: doc.username,
   _id: doc._id,
+  premium: doc.premium === true,
 });
 
 // Helper function to hash a password
 AccountSchema.statics.generateHash = (password) => bcrypt.hash(password, saltRounds);
 
-/* Helper function for authenticating a password against one already in the
-   database. Essentially when a user logs in, we need to verify that the password
-   they entered matches the one in the database. Since the database stores hashed
-   passwords, we need to get the hash they have stored. We then pass the given password
-   and hashed password to bcrypt's compare function. The compare function hashes the
-   given password the same number of times as the stored password and compares the result.
-*/
 AccountSchema.statics.authenticate = async (username, password, callback) => {
   try {
     const doc = await AccountModel.findOne({username}).exec();

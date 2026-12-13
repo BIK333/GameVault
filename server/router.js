@@ -13,11 +13,14 @@ const router = (app) => {
 
   // Account settings.
   app.post('/changePassword', middleware.requiresLogin, controllers.Account.changePassword);
+  app.get('/getAccount', middleware.requiresLogin, controllers.Account.getAccount);
+  app.post('/togglePremium', middleware.requiresLogin, controllers.Account.togglePremium);
 
   // GameVault library page.
   app.get('/maker', middleware.requiresLogin, controllers.Game.libraryPage);
 
   // Game management routes.
+  app.get('/getPremiumStats', middleware.requiresLogin, controllers.Game.getPremiumStats);
   app.get('/getGames', middleware.requiresLogin, controllers.Game.getGames);
   app.post('/addGame', middleware.requiresLogin, controllers.Game.addGame);
 

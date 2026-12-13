@@ -173,10 +173,76 @@ const changePassword = async (req, res) => {
   }
 };
 
+// Retrieve the logged-in user's account information.
+const getAccount = async (req, res) => {
+  try {
+    const account = await Account.findById(req.session.account._id);
+
+    if (!account) {
+      return res.status(404).json({
+        error: 'Account not found.',
+      });
+    }
+
+    return res.status(200).json({
+      username: account.username,
+      premium: account.premium === true,
+    });
+  } catch (err) {
+    console.error('Error retrieving account:', err);
+
+    return res.status(500).json({
+      error: 'Unable to retrieve account.',
+    });
+  }
+};
+
+// Update the user's simulated premium membership.
+const togglePremium = async (req, res) => {
+  const { premium } = req.body;
+
+  if (typeof premium !== 'boolean') {
+    return res.status(400).json({
+      error: 'Invalid membership selection.',
+    });
+  }
+
+  try {
+    const account = await Account.findById(req.session.account._id);
+
+    if (!account) {
+      return res.status(404).json({
+        error: 'Account not found.',
+      });
+    }
+
+    account.premium = premium;
+
+    await account.save();
+
+    req.session.account = Account.toAPI(account);
+
+    return res.status(200).json({
+      premium: account.premium,
+      message: account.premium
+        ? 'GameVault Premium activated!'
+        : 'Switched to the free membership.',
+    });
+  } catch (err) {
+    console.error('Error updating membership:', err);
+
+    return res.status(500).json({
+      error: 'Unable to update membership.',
+    });
+  }
+};
+
 module.exports = {
   loginPage,
   logout,
   signup,
   login,
   changePassword,
+  getAccount,
+  togglePremium,
 };
