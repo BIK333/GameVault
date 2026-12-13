@@ -513,3 +513,169 @@ input[type="submit"]:hover {
 .home-button:hover {
     background-color: #65c9ee;
 }
+
+/* Library search and sorting */
+
+.library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+  
+.library-controls > * {
+    flex: 1;
+    min-width: 180px;
+}
+  
+.game-search,
+.game-sort {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+  
+.library-controls input,
+.library-controls select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #a1aab8;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    color: #111827;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+  
+.library-count {
+    color: #b4bfd0;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+  
+/* Premium library export */
+  
+.export-library {
+    background-color: #19263b;
+    border: 1px solid #d4af37;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+  
+.export-library h3 {
+    color: #f5d76e;
+    margin-top: 0;
+}
+  
+/* Keyboard accessibility */
+  
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #32b5e5;
+    outline-offset: 3px;
+}
+  
+/* Mobile responsiveness */
+  
+@media screen and (max-width: 600px) {
+    .gamevault-app {
+        width: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+  
+    .library-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+  
+    .library-controls > * {
+        min-width: 0;
+        width: 100%;
+    }
+  
+    .game-library {
+        grid-template-columns: 1fr;
+    }
+  
+    .game-actions {
+        flex-direction: column;
+    }
+  
+    .premium-stats-grid {
+        grid-template-columns: 1fr;
+    }
+  
+    .premium-label {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+  
+    .premium-membership,
+    .premium-stats,
+    .export-library {
+        padding: 16px;
+    }
+  
+    .premium-button {
+        width: 100%;
+    }
+}
+
+/* Align library controls consistently */
+
+.library-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.library-controls .game-search,
+.library-controls .game-filter,
+.library-controls .game-sort {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.library-controls label {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: normal;
+}
+
+.library-controls input,
+.library-controls select {
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 10px 12px;
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 600px) {
+    .library-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Consistent spacing between premium sections */
+
+.premium-membership,
+.premium-stats,
+.export-library {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}

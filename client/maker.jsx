@@ -10,11 +10,16 @@ const ChangePasswordForm = require('./components/ChangePasswordForm.jsx').defaul
 const PremiumMembership = require('./components/PremiumMembership.jsx').default;
 const PremiumStats = require('./components/PremiumStats.jsx').default;
 const PlatformSuggestions = require('./components/PlatformSuggestions.jsx').default;
+const GameSearch = require('./components/GameSearch.jsx').default;
+const GameSort = require('./components/GameSort.jsx').default;
+const ExportLibrary = require('./components/ExportLibrary.jsx').default;
 
 // Main GameVault application.
 const App = () => {
   const [games, setGames] = useState([]);
   const [filter, setFilter] = useState('All');
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState('newest');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
@@ -158,11 +163,42 @@ const deleteGame = async (id) => {
     }
 };
 
-  const filteredGames = filter === 'All'
-    ? games
-    : games.filter((game) => game.status === filter);
+  // Filter games by status and search text.
+const filteredGames = games.filter((game) => {
+    const matchesStatus = filter === 'All'
+        || game.status === filter;
 
-  return (
+    const matchesSearch = game.title.toLowerCase()
+        .includes(search.trim().toLowerCase());
+
+    return matchesStatus && matchesSearch;
+});
+
+// Sort the filtered collection.
+const sortedGames = [...filteredGames].sort((a, b) => {
+    switch (sort) {
+        case 'titleAZ':
+            return a.title.localeCompare(b.title);
+
+        case 'titleZA':
+            return b.title.localeCompare(a.title);
+
+        case 'ratingHigh':
+            return b.rating - a.rating;
+
+        case 'ratingLow':
+            return a.rating - b.rating;
+
+        case 'oldest':
+            return new Date(a.dateAdded) - new Date(b.dateAdded);
+
+        case 'newest':
+        default:
+            return new Date(b.dateAdded) - new Date(a.dateAdded);
+    }
+});
+
+return (
     <main className="gamevault-app">
       <h1>
         GameVault
@@ -211,26 +247,48 @@ const deleteGame = async (id) => {
       <GameStats games={games} />
 
       {accountLoaded && (
-        <PremiumStats premium={premium} games={games} />
+        <>
+            <PremiumStats premium={premium} games={games} />
+            <ExportLibrary premium={premium} />
+        </>
       )}
 
       <section className="library-section">
         <h2>My Game Library</h2>
 
-        <GameFilter filter={filter} setFilter={setFilter} />
+        <div className="library-controls">
+            <GameSearch
+                search={search}
+                setSearch={setSearch}
+            />
 
+            <GameFilter
+                filter={filter}
+                setFilter={setFilter}
+            />
+
+            <GameSort
+                sort={sort}
+                setSort={setSort}
+            />
+        </div>
+
+        <p className="library-count">
+            Showing {sortedGames.length} of {games.length} games
+        </p>
+        
         {loading ? (
           <p>Loading your games...</p>
         ) : (
             <GameLibrary
-            games={filteredGames}
-            onUpdateGame={updateGame}
-            onDeleteGame={deleteGame}
+                games={sortedGames}
+                onUpdateGame={updateGame}
+                onDeleteGame={deleteGame}
             />
         )}
       </section>
     </main>
-  );
+);
 };
 
 // Initialize the React application.

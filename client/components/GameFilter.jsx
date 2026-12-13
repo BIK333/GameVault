@@ -1,12 +1,12 @@
 import React from 'react';
 
-// Lets the user filter games by their playing status.
+// Filter the game library by completion status.
 const GameFilter = ({ filter, setFilter }) => (
     <div className="game-filter">
-        <label htmlFor="gameStatusFilter">Filter by status: </label>
+        <label htmlFor="gameFilter">Filter by Status</label>
 
         <select
-            id="gameStatusFilter"
+            id="gameFilter"
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
         >

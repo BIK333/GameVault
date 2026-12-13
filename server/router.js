@@ -25,6 +25,7 @@ const router = (app) => {
   app.get('/getPremiumStats', middleware.requiresLogin, controllers.Game.getPremiumStats);
   app.post('/updateGame', middleware.requiresLogin, controllers.Game.updateGame);
   app.post('/deleteGame', middleware.requiresLogin, controllers.Game.deleteGame);
+  app.get('/exportGames', middleware.requiresLogin, controllers.Game.exportGames);
 
   // Home page.
   app.get('/', middleware.requiresLogout, controllers.Account.loginPage);

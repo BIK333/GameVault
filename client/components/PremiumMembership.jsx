@@ -56,6 +56,7 @@ const PremiumMembership = ({ premium, onMembershipChange }) => {
         <li>Highest-rated game tracking</li>
         <li>Average game rating</li>
         <li>Platform collection breakdown</li>
+        <li>Export your game collection as a CSV file</li>
       </ul>
 
       <p className="premium-disclaimer">

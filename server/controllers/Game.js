@@ -241,6 +241,64 @@ const deleteGame = async (req, res) => {
   }
 };
 
+// Export a premium user's game collection as a CSV file.
+const exportGames = async (req, res) => {
+  try {
+    const account = await models.Account.findById(
+      req.session.account._id,
+    );
+
+    if (!account || !account.premium) {
+      return res.status(403).json({
+        error: 'Premium membership is required.',
+      });
+    }
+
+    const games = await Game.find({
+      owner: req.session.account._id,
+    }).sort({ dateAdded: -1 });
+
+    // Format values safely for CSV files.
+    const escapeCSV = (value) => {
+      let text = String(value ?? '');
+
+      if (/^\s*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) {
+        text = `'${text}`;
+      }
+
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+
+    const rows = games.map((game) => [
+      game.title,
+      game.platform,
+      game.status,
+      game.rating,
+      game.dateAdded.toISOString(),
+    ].map(escapeCSV).join(','));
+
+    const csv = [
+      'Title,Platform,Status,Rating,Date Added',
+      ...rows,
+    ].join('\r\n');
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+
+    res.setHeader(
+      'Content-Disposition',
+      'attachment; filename="gamevault-library.csv"',
+    );
+
+    return res.status(200).send(csv);
+  } catch (err) {
+    console.error('Error exporting games:', err);
+
+    return res.status(500).json({
+      error: 'Unable to export game collection.',
+    });
+  }
+};
+
 module.exports = {
   libraryPage,
   addGame,
@@ -248,4 +306,5 @@ module.exports = {
   getPremiumStats,
   updateGame,
   deleteGame,
+  exportGames,
 };

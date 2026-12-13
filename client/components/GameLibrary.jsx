@@ -7,7 +7,7 @@ const GameLibrary = ({ games, onUpdateGame, onDeleteGame }) => {
   if (games.length === 0) {
     return (
       <p className="empty-library">
-        No games found. Add a game to your collection!
+        No games found. Add a game or adjust your search and filters.
       </p>
     );
   }
